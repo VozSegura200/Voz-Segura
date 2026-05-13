@@ -33,7 +33,7 @@ Reporte a analizar:
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${'AIzaSyDg_dGMldkoIIegEfm9NFhQIzrbJNGT-y0'}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

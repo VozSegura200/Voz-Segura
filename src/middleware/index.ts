@@ -3,15 +3,13 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { verificarToken } from "@/lib/auth";
 
-const RUTAS_PUBLICAS = ["/", "/api/auth/login"];
-
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Dejar pasar rutas públicas y assets
   if (
-    RUTAS_PUBLICAS.includes(pathname) ||
+    pathname === "/" ||
     pathname.startsWith("/_next") ||
+    pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/telegram")
   ) {
     return NextResponse.next();
@@ -20,18 +18,23 @@ export async function middleware(request: NextRequest) {
   const token = request.cookies.get("vozsegura_session")?.value;
 
   if (!token) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+    }
     return NextResponse.redirect(new URL("/", request.url));
   }
 
   const sesion = await verificarToken(token);
 
   if (!sesion) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Sesión inválida" }, { status: 401 });
+    }
     const response = NextResponse.redirect(new URL("/", request.url));
     response.cookies.delete("vozsegura_session");
     return response;
   }
 
-  // Pasar datos del usuario en headers para los Route Handlers
   const headers = new Headers(request.headers);
   headers.set("x-user-id", sesion.id);
   headers.set("x-user-rol", sesion.rol);
@@ -41,5 +44,13 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/denuncias/:path*", "/api/implicados/:path*", "/api/acciones/:path*", "/api/ia/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/api/denuncias/:path*",
+    "/api/implicados/:path*",
+    "/api/acciones/:path*",
+    "/api/ia/:path*",
+    "/api/usuarios/:path*",
+    "/api/instituciones/:path*",
+  ],
 };
