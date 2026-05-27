@@ -5,7 +5,9 @@ import { crearToken, cookieConfig } from "@/lib/auth";
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
-  const { email, password } = await request.json();
+  const body = await request.json();
+  const email = body.email ?? body.usuario;
+  const password = body.password ?? body.contrasena;
 
   if (!email || !password) {
     return NextResponse.json({ error: "Credenciales requeridas" }, { status: 400 });

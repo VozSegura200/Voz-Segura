@@ -39,6 +39,11 @@ export async function obtenerSesion(): Promise<SesionUsuario | null> {
   return verificarToken(token);
 }
 
+export async function eliminarSesionCookie() {
+  const cookieStore = await cookies();
+  cookieStore.delete(COOKIE);
+}
+
 export function cookieConfig(token: string) {
   return {
     name: COOKIE,

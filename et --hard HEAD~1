@@ -1,0 +1,24 @@
+[33mb02cd3a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Resolve merge conflicts
+[33ma22ac43[m Integración de API funcional para denuncias
+[33m0c7639b[m Implementación de módulos de instituciones y usuarios
+[33mcad0614[m Implementación de análisis con IA usando la API gratuita de Gemini
+[33m5074266[m feat: rediseño institucional completo - sidebar, header, dark mode, modulos IA e implicados
+[33m76c6323[m feat: lista de denuncias con filtros, detalle y cambio de estado
+[33md1e67be[m Merge pull request #2 from Eihr404/feat/schema-y-estructura
+[33mfcac68f[m[33m ([m[1;31morigin/feat/schema-y-estructura[m[33m, [m[1;32mfeat/schema-y-estructura[m[33m)[m feat: dashboard funcional con metricas, auth JWT y middleware centralizado
+[33m46e14fd[m Merge pull request #1 from Eihr404/feat/schema-y-estructura
+[33me2ed638[m feat: dashboard funcional con métricas y navegación
+[33md5bbf34[m feat: conexión a BD en nhost e index
+[33mcc7da8b[m feat: schema SQL completo + estructura de carpetas
+[33maa9179c[m Documentacion de objetivos pendientes
+[33m97b331f[m Merge branch 'main' of https://github.com/Eihr404/VozSegura
+[33m5fff597[m Merge branch 'main' of https://github.com/Eihr404/VozSegura
+[33m09cee6a[m Una vez realizadas las pruebas se adjunta las credenciales de prueba al README
+[33ma3da556[m Documentacion de objetivos pendientes
+[33mdff0c00[m Merge branch 'main' of https://github.com/Eihr404/VozSegura
+[33m53bd30f[m Identificar posibles puntos donde se pueda implementar de mejor manera la API de IA
+[33m5553219[m Restitucion de documentacion de casos de prueba
+[33m4c7174e[m Actualización de colores para mantener un buen nivel de accesibilidad
+[33m370b4c6[m Actualización de la metadata y título de la aplciación
+[33m020acc6[m Actualización del README tabla de roles y logo
+[33m9ae1d2d[m Initial commit VozSegura
