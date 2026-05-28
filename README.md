@@ -2,9 +2,9 @@
   <img src="https://www.puce.edu.ec/wp-content/uploads/2025/12/logos_79an%CC%83os_CMYK_color.png" alt="Logo PUCE" width="300"/>
 </p>
 
-# VozSegura
+# AnoniVoz
 
-VozSegura es una plataforma web reducida para colegios que permite visualizar denuncias anonimas relacionadas con bullying, acoso u otros problemas escolares. La recepcion de denuncias se preparara para integrarse mas adelante con un chatbot de Telegram; por ahora el proyecto incluye un webhook placeholder y un endpoint interno para registrar denuncias.
+AnoniVoz es una plataforma web reducida para colegios que permite visualizar denuncias anonimas relacionadas con bullying, acoso u otros problemas escolares. La recepcion de denuncias se preparara para integrarse mas adelante con un chatbot de Telegram; por ahora el proyecto incluye un webhook placeholder y un endpoint interno para registrar denuncias.
 
 ## Tecnologias usadas
 

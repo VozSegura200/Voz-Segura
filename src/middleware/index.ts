@@ -1,6 +1,6 @@
-// src/middleware/index.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+
 import { verificarToken } from "@/lib/auth";
 
 export async function middleware(request: NextRequest) {
@@ -8,6 +8,7 @@ export async function middleware(request: NextRequest) {
 
   if (
     pathname === "/" ||
+    pathname === "/login" ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/telegram")
@@ -21,16 +22,18 @@ export async function middleware(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "No autorizado" }, { status: 401 });
     }
-    return NextResponse.redirect(new URL("/", request.url));
+
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   const sesion = await verificarToken(token);
 
   if (!sesion) {
     if (pathname.startsWith("/api/")) {
-      return NextResponse.json({ error: "Sesión inválida" }, { status: 401 });
+      return NextResponse.json({ error: "Sesion invalida" }, { status: 401 });
     }
-    const response = NextResponse.redirect(new URL("/", request.url));
+
+    const response = NextResponse.redirect(new URL("/login", request.url));
     response.cookies.delete("vozsegura_session");
     return response;
   }

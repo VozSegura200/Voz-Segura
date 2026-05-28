@@ -1,6 +1,4 @@
-// =============================================================
-// VozSegura — tipos centralizados (alineados con schema v2.2)
-// =============================================================
+
 
 export type RolDashboard = "superadmin" | "admin" | "dece" | "orientador" | "lector";
 export type NivelGravedad = "baja" | "media" | "alta" | "critica";
@@ -73,7 +71,7 @@ export interface Denuncia {
   fecha_cierre?: string;
 }
 
-// Vista dashboard_denuncias_resumen
+// Vista dashboard denuncias
 export interface DenunciaResumen extends Denuncia {
   institucion_nombre: string;
   categoria: string;
@@ -131,7 +129,7 @@ export interface HistorialSeguimiento {
   fecha_registro: string;
 }
 
-// Sesión del usuario autenticado (JWT payload)
+// Sesión del usuario autenticado
 export interface SesionUsuario {
   id: string;
   email: string;

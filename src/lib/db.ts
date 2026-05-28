@@ -1,7 +1,3 @@
-// src/lib/db.ts
-// Conexión a Nhost PostgreSQL usando postgres.js (ya está en tu proyecto)
-// La URL viene de NHOST_DATABASE_URL en .env.local
-
 import postgres from "postgres";
 
 let sql: ReturnType<typeof postgres> | null = null;

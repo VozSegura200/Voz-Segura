@@ -1,4 +1,3 @@
-// src/services/denuncias.service.ts
 import { getSql } from "@/lib/db";
 
 export interface StatsTotales {
@@ -68,8 +67,6 @@ export async function getDenuncias(
 ) {
   const sql = getSql();
 
-  // Construir query dinámicamente según los filtros presentes
-  // para evitar el problema de tipos null con postgres.js
   let rows;
 
   if (filtros.estado && filtros.tipo) {

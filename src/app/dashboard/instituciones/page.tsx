@@ -20,7 +20,7 @@ export default function InstitucionesPage() {
     <div>
       <div className="vs-page-header">
         <h1 className="vs-page-title">Instituciones</h1>
-        <p className="vs-page-sub">Colegios y escuelas suscritas a VozSegura</p>
+        <p className="vs-page-sub">Colegios y escuelas suscritas a AnoniVoz</p>
       </div>
       <div className="vs-card" style={{ padding: 0, overflow: "hidden" }}>
         {loading ? (
